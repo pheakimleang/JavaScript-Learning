@@ -14,14 +14,24 @@ function closeModal() {
   modal.classList.add('hidden');
   overlay.classList.add('hidden');
 }
-// note Element
+// note lement
 const modal = getClassOnly('.modal');
 const overlay = getClassOnly('.overlay');
 const btnCloseModal = getClassOnly('.close-modal');
 const btnOpenModal = document.querySelectorAll('.show-modal');
 
+// note event
 btnOpenModal.forEach(btn => {
   btn.addEventListener('click', openModal);
 });
 btnCloseModal.addEventListener('click', closeModal);
 overlay.addEventListener('click', closeModal);
+
+document.addEventListener('keydown', function (e) {
+  console.log(e.key);
+  if (e.key == 'Escape') {
+    if (!modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  }
+});
