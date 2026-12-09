@@ -7,8 +7,18 @@ console.log(rand);
 const displayMessage = function (message) {
   document.querySelector('.message').textContent = message;
 };
-document.querySelector('.check').addEventListener('click', function () {
-  let input = Number(document.querySelector('.guess').value);
+function getClass(className) {
+  return document.querySelector(className);
+}
+// note testing
+// getClass('.check').addEventListener('click', function () {
+//   let input = getClass('.guess').value;
+//   console.log(input);
+//   console.log(parseInt(input));
+// });
+
+getClass('.check').addEventListener('click', function () {
+  let input = Number(getClass('.guess').value);
   if (!input) {
     displayMessage('Please input a number');
   }
@@ -17,35 +27,35 @@ document.querySelector('.check').addEventListener('click', function () {
     if (score > 1) {
       score--;
       displayMessage(input > rand ? 'Too hight' : 'To low');
-      document.querySelector('.score').textContent = score;
+      getClass('.score').textContent = score;
     } else {
       score = 0;
       displayMessage('You lose the game');
-      document.querySelector('.score').textContent = score;
+      getClass('.score').textContent = score;
     }
   }
   //Correct number
   else if (input === rand) {
     displayMessage('Correct Number!');
-    document.querySelector('body').style.backgroundColor = '#60b347';
-    document.querySelector('.number').style.width = '30rem';
-    document.querySelector('.number').textContent = rand;
+    getClass('body').style.backgroundColor = '#60b347';
+    getClass('.number').style.width = '30rem';
+    getClass('.number').textContent = rand;
 
     if (score > highScore) {
       highScore = score;
-      document.querySelector('.highscore').textContent = highScore;
+      getClass('.highscore').textContent = highScore;
     }
   }
 });
 //Restart game
-document.querySelector('.again').addEventListener('click', function () {
+getClass('.again').addEventListener('click', function () {
   rand = Math.trunc(Math.random() * 4) + 1;
   score = 5;
-  document.querySelector('.score').textContent = score;
+  getClass('.score').textContent = score;
   displayMessage('Start guessing...');
-  document.querySelector('.number').textContent = '?';
-  document.querySelector('.guess').value = '';
-  document.querySelector('body').style.backgroundColor = '#222';
-  document.querySelector('.number').style.width = '15rem';
+  getClass('.number').textContent = '?';
+  getClass('.guess').value = '';
+  getClass('body').style.backgroundColor = '#222';
+  getClass('.number').style.width = '15rem';
   console.log(rand);
 });
